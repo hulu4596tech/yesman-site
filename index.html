@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en" data-active-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f9">
+  <title>Yesman: Native Remote Desktop for Mac &amp; Windows</title>
+  <meta name="description" content="Control your Mac and Windows PC directly from iPhone or iPad with zero host software for screen viewing. Retina virtual displays, translucent keyboard, microphone passthrough, two-way file transfer, and multi-computer switching.">
+  <link rel="canonical" href="https://hulu4596tech.github.io/yesman-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yesman: Native Remote Desktop for Mac &amp; Windows">
+  <meta property="og:description" content="Zero host install for Mac Screen Sharing and Windows Remote Desktop. Translucent keyboard, live microphone passthrough, two-way files, multi-host switching, and direct encrypted sessions.">
+  <meta property="og:image" content="https://hulu4596tech.github.io/yesman-site/assets/og-card.png">
+  <meta property="og:url" content="https://hulu4596tech.github.io/yesman-site/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yesman: Native Remote Desktop for Mac &amp; Windows">
+  <meta name="twitter:description" content="Zero host install for Mac and Windows. Retina virtual displays, translucent keyboard, microphone passthrough, and direct encrypted connection.">
+  <meta name="twitter:image" content="https://hulu4596tech.github.io/yesman-site/assets/og-card.png">
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Yesman",
+    "softwareVersion": "1.3.0",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "iOS, iPadOS, macOS",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://hulu4596tech.github.io/yesman-site/",
+    "downloadUrl": "https://apps.apple.com/app/id6836645485",
+    "description": "Zero-install remote desktop for Mac and Windows connecting directly to built-in Screen Sharing and Windows Remote Desktop with Retina virtual displays, translucent full keyboard, microphone passthrough, two-way files, multi-computer switching, and picture-in-picture.",
+    "featureList": [
+      "Zero-install connection to built-in macOS Screen Sharing and Windows Remote Desktop",
+      "Works when Mac is asleep, locked, or at the login window with one-tap unlock",
+      "Auto-sized Retina virtual display with four text sizes, dual virtual display, and privacy curtain",
+      "Adjustable-opacity translucent full keyboard with modifier locks, emoji, and frosted shortcut bar",
+      "Live microphone passthrough with echo cancellation (zero install on Windows; free notarized Yesman for Mac virtual mic)",
+      "Up to four Macs and Windows PCs connected simultaneously with iPad side-by-side split view",
+      "Two-way file transfer, conflict-free text and image clipboard sync, and iCloud host list sync",
+      "Live Picture-in-Picture with synchronized audio and automatic screen release when backgrounded",
+      "Direct end-to-end encrypted connection over local Wi-Fi or your private network with zero cloud relays"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    <span data-lang="en">Skip to content</span>
+    <span data-lang="zh-Hans">跳至正文</span>
+    <span data-lang="zh-Hant">跳至正文</span>
+  </a>
+
+  <header class="site-nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="./">
+        <img src="assets/icon-192.png" alt="Yesman app icon" width="30" height="30">
+        <span translate="no">Yesman</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#experience">
+          <span data-lang="en">Controls</span>
+          <span data-lang="zh-Hans">交互演示</span>
+          <span data-lang="zh-Hant">互動展示</span>
+        </a>
+        <a href="#architecture">
+          <span data-lang="en">Architecture</span>
+          <span data-lang="zh-Hans">技术特性</span>
+          <span data-lang="zh-Hant">技術特性</span>
+        </a>
+        <a href="#setup">
+          <span data-lang="en">Setup</span>
+          <span data-lang="zh-Hans">快速开启</span>
+          <span data-lang="zh-Hant">快速開啟</span>
+        </a>
+        <a href="support.html">
+          <span data-lang="en">Support</span>
+          <span data-lang="zh-Hans">技术支持</span>
+          <span data-lang="zh-Hant">技術支援</span>
+        </a>
+        <a href="privacy.html">
+          <span data-lang="en">Privacy</span>
+          <span data-lang="zh-Hans">隐私政策</span>
+          <span data-lang="zh-Hant">隱私政策</span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn" type="button" data-set-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-set-lang="zh-Hans">简</button>
+          <button class="lang-btn" type="button" data-set-lang="zh-Hant">繁</button>
+        </div>
+        <a class="btn btn-primary btn-nav" href="https://apps.apple.com/app/id6836645485" target="_blank" rel="noopener">
+          <span data-lang="en">App Store</span>
+          <span data-lang="zh-Hans">下载 App</span>
+          <span data-lang="zh-Hant">下載 App</span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a class="drawer-link" href="#experience">
+      <span data-lang="en">Controls</span>
+      <span data-lang="zh-Hans">交互演示</span>
+      <span data-lang="zh-Hant">互動展示</span>
+    </a>
+    <a class="drawer-link" href="#architecture">
+      <span data-lang="en">Architecture</span>
+      <span data-lang="zh-Hans">技术特性</span>
+      <span data-lang="zh-Hant">技術特性</span>
+    </a>
+    <a class="drawer-link" href="#setup">
+      <span data-lang="en">30-Second Setup</span>
+      <span data-lang="zh-Hans">30 秒开启</span>
+      <span data-lang="zh-Hant">30 秒開啟</span>
+    </a>
+    <a class="drawer-link" href="support.html">
+      <span data-lang="en">Support &amp; FAQ</span>
+      <span data-lang="zh-Hans">技术支持与常见问题</span>
+      <span data-lang="zh-Hant">技術支援與常見問題</span>
+    </a>
+    <a class="drawer-link" href="privacy.html">
+      <span data-lang="en">Privacy Policy</span>
+      <span data-lang="zh-Hans">隐私政策</span>
+      <span data-lang="zh-Hant">隱私政策</span>
+    </a>
+    <div class="drawer-foot">
+      <a class="btn btn-primary" href="https://apps.apple.com/app/id6836645485" target="_blank" rel="noopener">
+        <span data-lang="en">Download on the App Store</span>
+        <span data-lang="zh-Hans">在 App Store 下载</span>
+        <span data-lang="zh-Hant">在 App Store 下載</span>
+      </a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Section 1: Asymmetric Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-heading">
+            <span data-lang="en">Your Mac and Windows, straight from your pocket.</span>
+            <span data-lang="zh-Hans">把 Mac 和 Windows 桌面，装进口袋。</span>
+            <span data-lang="zh-Hant">把 Mac 和 Windows 桌面，裝進口袋。</span>
+          </h1>
+
+          <p class="hero-lead">
+            <span data-lang="en">Turn on built-in macOS Screen Sharing or Windows Remote Desktop and <span translate="no">Yesman</span> connects directly with zero host install. Enjoy Retina virtual displays, a translucent full keyboard, live microphone passthrough, two-way file transfer, and up to four computers connected at once.</span>
+            <span data-lang="zh-Hans">打开 Mac 自带的「屏幕共享」或 Windows 自带的「远程桌面」，无需安装电脑端助手即可高清直连。支持 Retina 虚拟屏、半透明全键盘、实时麦克风透传、文件双向互传，以及最多 4 台电脑同时连接秒切。</span>
+            <span data-lang="zh-Hant">開啟 Mac 內建的「螢幕共享」或 Windows 內建的「遠端桌面」，無需安裝電腦端助手即可高解析直連。支援 Retina 虛擬螢幕、半透明全鍵盤、即時麥克風透傳、檔案雙向互傳，以及最多 4 台電腦同時連線秒切。</span>
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://apps.apple.com/app/id6836645485" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.68-.82 1.14-1.97 1.01-3.11-.98.04-2.16.65-2.86 1.47-.62.72-1.17 1.89-1.02 3.01 1.09.08 2.2-.55 2.87-1.37z"/></svg>
+              <span data-lang="en">Download on the App Store</span>
+              <span data-lang="zh-Hans">在 App Store 下载</span>
+              <span data-lang="zh-Hant">在 App Store 下載</span>
+            </a>
+            <a class="btn btn-secondary" href="support.html#downloads">
+              <span data-lang="en">Mac 1.3.0 &amp; Setup</span>
+              <span data-lang="zh-Hans">Mac 版 1.3.0 与指南</span>
+              <span data-lang="zh-Hant">Mac 版 1.3.0 與指南</span>
+              <svg class="m-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-specs tabular">
+            <div>
+              <span class="hero-spec-val">0 MB</span>
+              <span class="hero-spec-label">
+                <span data-lang="en">Mac &amp; Windows screen install</span>
+                <span data-lang="zh-Hans">Mac / Windows 免装看画面</span>
+                <span data-lang="zh-Hant">Mac / Windows 免裝看畫面</span>
+              </span>
+            </div>
+            <div>
+              <span class="hero-spec-val">4× Live</span>
+              <span class="hero-spec-label">
+                <span data-lang="en">Multi-host &amp; iPad split</span>
+                <span data-lang="zh-Hans">多台电脑同连与双屏</span>
+                <span data-lang="zh-Hant">多台電腦同連與雙螢幕</span>
+              </span>
+            </div>
+            <div>
+              <span class="hero-spec-val">Direct</span>
+              <span class="hero-spec-label">
+                <span data-lang="en">No cloud relay</span>
+                <span data-lang="zh-Hans">无中转端到端加密</span>
+                <span data-lang="zh-Hant">無中繼端對端加密</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive Switch + Connected Device -->
+        <div class="hero-visual">
+          <div class="mac-settings-panel">
+            <div class="mac-chrome">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="tl-r"></span>
+                <span class="tl-y"></span>
+                <span class="tl-g"></span>
+              </div>
+              <span class="mac-chrome-path">System Settings › Sharing</span>
+            </div>
+
+            <div class="mac-panel-body">
+              <div class="mac-toggle-row">
+                <div>
+                  <span class="mac-toggle-title">
+                    <span data-lang="en">Screen Sharing</span>
+                    <span data-lang="zh-Hans">屏幕共享</span>
+                    <span data-lang="zh-Hant">螢幕共享</span>
+                  </span>
+                  <span class="mac-toggle-sub">
+                    <span data-lang="en">Built-in macOS system service</span>
+                    <span data-lang="zh-Hans">系统内置原生服务，免装任何助手</span>
+                    <span data-lang="zh-Hant">系統內建原生服務，免裝任何助手</span>
+                  </span>
+                </div>
+                <button
+                  class="native-switch"
+                  id="hero-sharing-switch"
+                  type="button"
+                  role="switch"
+                  aria-checked="true"
+                  aria-label="Toggle Screen Sharing preview"
+                >
+                  <span class="native-switch-knob"></span>
+                </button>
+              </div>
+
+              <ul class="mac-telemetry tabular">
+                <li>
+                  <span class="t-key">
+                    <span data-lang="en">Status</span>
+                    <span data-lang="zh-Hans">连接状态</span>
+                    <span data-lang="zh-Hant">連線狀態</span>
+                  </span>
+                  <span class="t-val is-live" id="hero-switch-state">On · Ready</span>
+                </li>
+                <li>
+                  <span class="t-key">
+                    <span data-lang="en">Mode</span>
+                    <span data-lang="zh-Hans">传输模式</span>
+                    <span data-lang="zh-Hant">傳輸模式</span>
+                  </span>
+                  <span class="t-val" id="hero-mode-val">High Performance</span>
+                </li>
+                <li>
+                  <span class="t-key">
+                    <span data-lang="en">Display</span>
+                    <span data-lang="zh-Hans">画面输出</span>
+                    <span data-lang="zh-Hant">畫面輸出</span>
+                  </span>
+                  <span class="t-val">Retina Virtual</span>
+                </li>
+                <li>
+                  <span class="t-key">
+                    <span data-lang="en">Audio</span>
+                    <span data-lang="zh-Hans">同步声音</span>
+                    <span data-lang="zh-Hant">同步聲音</span>
+                  </span>
+                  <span class="t-val">48 kHz Stereo</span>
+                </li>
+              </ul>
+
+              <p class="hero-switch-hint">
+                <span data-lang="en">Click the switch above to preview native host discovery.</span>
+                <span data-lang="zh-Hans">点击上方开关，即时查看免装电脑端的直连状态变化。</span>
+                <span data-lang="zh-Hant">點擊上方開關，即時查看免裝電腦端的直連狀態變化。</span>
+              </p>
+            </div>
+          </div>
+
+          <figure class="hero-phone" id="hero-phone-screen" role="img" aria-label="Yesman mobile live desktop preview" style="margin:0;">
+              <div class="phone-island" aria-hidden="true"></div>
+              <div class="hero-phone-status tabular">
+                <span class="status-badge">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Direct</span>
+                </span>
+                <span>Retina · 60fps</span>
+              </div>
+
+              <code class="hero-term">
+                <span class="hero-term-line"><span class="ok">✓</span> Screen Sharing linked</span>
+                <span class="hero-term-line"><span class="ok">✓</span> Virtual display active</span>
+                <span class="hero-term-line"><span class="hi">→</span> 48 kHz audio synced</span>
+                <span class="hero-term-line"><span class="hi">→</span> Local Keychain auth</span>
+                <span class="hero-term-line"><span class="dim">Zero companion daemon</span></span>
+                <span class="hero-term-line"><span class="dim">Encrypted device link</span></span>
+              </code>
+
+              <div class="hero-phone-standby">
+                <span data-lang="en">Turn on Screen Sharing in System Settings to connect immediately.</span>
+                <span data-lang="zh-Hans">在电脑系统设置中开启「屏幕共享」即可立刻直连。</span>
+                <span data-lang="zh-Hant">在電腦系統設定中開啟「螢幕共享」即可立刻直連。</span>
+              </div>
+
+              <div class="hero-phone-dock tabular">
+                <span class="hero-dock-item is-on">Virtual</span>
+                <span class="hero-dock-item">Glass KB</span>
+                <span class="hero-dock-item">Audio</span>
+              </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Full-Bleed Dark Obsidian Interactive Workbench -->
+    <section class="band-dark" id="experience" aria-labelledby="workbench-heading">
+      <div class="wrap">
+        <div class="workbench-header">
+          <h2 id="workbench-heading">
+            <span data-lang="en">Try the controls right here</span>
+            <span data-lang="zh-Hans">上手体验每一处移动操控细节</span>
+            <span data-lang="zh-Hant">上手體驗每一處行動操控細節</span>
+          </h2>
+
+          <div class="mode-tabs" role="tablist" aria-label="Interactive feature modes">
+            <button class="mode-tab is-active" type="button" role="tab" id="tab-display" aria-selected="true" aria-controls="panel-display" data-mode="display">
+              <span data-lang="en">Virtual Display</span>
+              <span data-lang="zh-Hans">原生虚拟高分屏</span>
+              <span data-lang="zh-Hant">原生虛擬高解析螢幕</span>
+            </button>
+            <button class="mode-tab" type="button" role="tab" id="tab-keyboard" aria-selected="false" aria-controls="panel-keyboard" data-mode="keyboard">
+              <span data-lang="en">Translucent Keyboard</span>
+              <span data-lang="zh-Hans">半透明常驻键盘</span>
+              <span data-lang="zh-Hant">半透明常駐鍵盤</span>
+            </button>
+            <button class="mode-tab" type="button" role="tab" id="tab-fold" aria-selected="false" aria-controls="panel-fold" data-mode="fold">
+              <span data-lang="en">Foldable Laptop</span>
+              <span data-lang="zh-Hans">折叠屏笔记本</span>
+              <span data-lang="zh-Hant">折疊螢幕筆電</span>
+            </button>
+            <button class="mode-tab" type="button" role="tab" id="tab-pip" aria-selected="false" aria-controls="panel-pip" data-mode="pip">
+              <span data-lang="en">PiP &amp; Voice</span>
+              <span data-lang="zh-Hans">画中画与语音</span>
+              <span data-lang="zh-Hant">子母畫面與語音</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="workbench-grid">
+          <div class="workbench-stage">
+            <figure class="wb-device mode-phone" id="wb-device" style="margin:0;">
+                <div class="phone-island" aria-hidden="true"></div>
+
+                <div class="wb-desktop">
+                  <div class="wb-menubar tabular">
+                    <span>Native HP</span>
+                    <span id="wb-display-status">Retina · 48 kHz Audio</span>
+                  </div>
+
+                  <div class="wb-editor">
+                    <div class="wb-editor-bar">
+                      <span>workspace</span>
+                      <span>direct</span>
+                    </div>
+                    <div class="wb-line-ok" id="wb-display-line">✓ Retina virtual display matched</div>
+                    <div class="wb-line-hi">→ Hardware video &amp; audio stream</div>
+                    <div class="wb-line-muted">Encrypted between your devices</div>
+                    <div class="wb-typed-line">
+                      <span>$ </span><span id="wb-typed-text">git status</span><span class="wb-cursor-caret" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Simulated cursor for Foldable Trackpad -->
+                <svg class="wb-pointer" id="wb-pointer" viewBox="0 0 18 18" fill="#ffffff" stroke="#0c1018" stroke-width="1.4" aria-hidden="true" style="display:none;">
+                  <path d="M2 2 L14 8 L9 10 L7 15 Z"/>
+                </svg>
+
+                <!-- Mode 1 Overlay: Display Quick Controls -->
+                <div class="wb-overlay is-active" data-overlay="display">
+                  <div class="wb-sheet">
+                    <button class="wb-tile-btn is-on" type="button" data-tile="virtual" aria-pressed="true">Virtual</button>
+                    <button class="wb-tile-btn" type="button" data-tile="physical" aria-pressed="false">Physical</button>
+                    <button class="wb-tile-btn is-on" type="button" data-tile="audio" aria-pressed="true">Audio</button>
+                    <button class="wb-tile-btn" type="button" data-tile="login" aria-pressed="false">Login</button>
+                  </div>
+                </div>
+
+                <!-- Mode 2 Overlay: Interactive Translucent Docked Keyboard -->
+                <div class="wb-overlay" data-overlay="keyboard">
+                  <div class="wb-kb" id="wb-kb">
+                    <div class="wb-kb-row">
+                      <button class="wb-key" type="button" data-key="ESC">Esc</button>
+                      <button class="wb-key" type="button" data-key="TAB">Tab</button>
+                      <button class="wb-key" type="button" data-key="⌃">⌃</button>
+                      <button class="wb-key" type="button" data-key="⌥">⌥</button>
+                      <button class="wb-key" type="button" data-key="⌘">⌘</button>
+                      <button class="wb-key" type="button" data-key="←">←</button>
+                      <button class="wb-key" type="button" data-key="→">→</button>
+                    </div>
+                    <div class="wb-kb-row">
+                      <button class="wb-key" type="button" data-key="Q">Q</button>
+                      <button class="wb-key" type="button" data-key="W">W</button>
+                      <button class="wb-key" type="button" data-key="E">E</button>
+                      <button class="wb-key" type="button" data-key="R">R</button>
+                      <button class="wb-key" type="button" data-key="T">T</button>
+                      <button class="wb-key" type="button" data-key="Y">Y</button>
+                      <button class="wb-key" type="button" data-key="U">U</button>
+                      <button class="wb-key" type="button" data-key="I">I</button>
+                      <button class="wb-key" type="button" data-key="O">O</button>
+                      <button class="wb-key" type="button" data-key="P">P</button>
+                    </div>
+                    <div class="wb-kb-row">
+                      <button class="wb-key" type="button" data-key="A">A</button>
+                      <button class="wb-key" type="button" data-key="S">S</button>
+                      <button class="wb-key" type="button" data-key="D">D</button>
+                      <button class="wb-key" type="button" data-key="F">F</button>
+                      <button class="wb-key" type="button" data-key="G">G</button>
+                      <button class="wb-key" type="button" data-key="H">H</button>
+                      <button class="wb-key" type="button" data-key="J">J</button>
+                      <button class="wb-key" type="button" data-key="K">K</button>
+                      <button class="wb-key" type="button" data-key="L">L</button>
+                    </div>
+                    <div class="wb-kb-row">
+                      <button class="wb-key w-md" type="button" data-key="⇧">⇧</button>
+                      <button class="wb-key" type="button" data-key="Z">Z</button>
+                      <button class="wb-key" type="button" data-key="X">X</button>
+                      <button class="wb-key" type="button" data-key="C">C</button>
+                      <button class="wb-key" type="button" data-key="V">V</button>
+                      <button class="wb-key" type="button" data-key="B">B</button>
+                      <button class="wb-key" type="button" data-key="N">N</button>
+                      <button class="wb-key" type="button" data-key="M">M</button>
+                      <button class="wb-key w-md" type="button" data-key="BACK">⌫</button>
+                    </div>
+                    <div class="wb-kb-row">
+                      <button class="wb-key w-md" type="button" data-key="LANG">中/En</button>
+                      <button class="wb-key w-sp" type="button" data-key="SPACE">Space</button>
+                      <button class="wb-key w-md" type="button" data-key="ENTER">⏎</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mode 3 Overlay: Foldable Hinge Trackpad -->
+                <div class="wb-overlay" data-overlay="fold">
+                  <div class="wb-hinge" aria-hidden="true"></div>
+                  <div class="wb-pad-half">
+                    <div class="wb-pad-surface" id="wb-pad-surface">
+                      <span>MULTI-TOUCH TRACKPAD</span>
+                      <span class="tabular" id="wb-pad-coords">Move pointer here</span>
+                    </div>
+                    <div class="wb-pad-btns">
+                      <button class="wb-pad-btn" type="button">Left Click</button>
+                      <button class="wb-pad-btn" type="button">Right Click</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mode 4 Overlay: PiP + Hold to Speak -->
+                <div class="wb-overlay" data-overlay="pip">
+                  <div class="wb-pip-bg">
+                    <div class="wb-home-grid" aria-hidden="true">
+                      <div class="wb-home-tile"></div><div class="wb-home-tile"></div><div class="wb-home-tile"></div><div class="wb-home-tile"></div>
+                      <div class="wb-home-tile"></div><div class="wb-home-tile"></div><div class="wb-home-tile"></div><div class="wb-home-tile"></div>
+                      <div class="wb-home-tile"></div><div class="wb-home-tile"></div><div class="wb-home-tile"></div><div class="wb-home-tile"></div>
+                    </div>
+                  </div>
+                  <aside class="wb-pip-card" aria-label="Picture in Picture window">
+                    <div class="wb-pip-head">
+                      <span>LIVE PiP</span>
+                      <span>Audio On</span>
+                    </div>
+                    <div id="wb-pip-log">Watching build output…</div>
+                  </aside>
+                  <button class="wb-voice-btn" id="wb-voice-btn" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                      <line x1="12" y1="19" x2="12" y2="22"/>
+                    </svg>
+                    <span data-lang="en">Hold to Speak · Release to Type</span>
+                    <span data-lang="zh-Hans">按住说话 · 松开即打字</span>
+                    <span data-lang="zh-Hant">按住說話 · 放開即打字</span>
+                  </button>
+                </div>
+            </figure>
+          </div>
+
+          <!-- Workbench Copy Panels -->
+          <div class="wb-copy">
+            <div class="wb-copy-panel" id="panel-display" role="tabpanel" aria-labelledby="tab-display" data-panel="display">
+              <h3>
+                <span data-lang="en">Native Retina virtual displays with zero host install</span>
+                <span data-lang="zh-Hans">原生虚拟高分屏，满屏锐利贴合</span>
+                <span data-lang="zh-Hant">原生虛擬高解析螢幕，滿版銳利貼合</span>
+              </h3>
+              <p>
+                <span data-lang="en"><span translate="no">Yesman</span> connects directly to your computer's built-in High-Performance Screen Sharing. It creates a crisp Retina virtual display matched to your phone or tablet, automatically resizing on rotation while blanking the physical monitor for privacy.</span>
+                <span data-lang="zh-Hans">直接对接系统内置的高性能屏幕共享，连上即按手机、平板或折叠屏比例生成 Retina 虚拟显示器，横竖旋转自动跟手重排；远程工作时自动熄灭电脑实体屏防窥，断开后自动恢复点亮。</span>
+                <span data-lang="zh-Hant">直接對接系統內建的高效能螢幕共享，連線即依手機、平板或折疊螢幕比例產生 Retina 虛擬顯示器，橫直旋轉自動跟手重排；遠端工作時自動熄滅電腦實體螢幕防窺，斷線後自動恢復點亮。</span>
+              </p>
+              <ul class="wb-facts">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-lang="en">Zero background host app, zero screen-recording prompts on your computer</span>
+                  <span data-lang="zh-Hans">电脑端零安装、零后台常驻占用、零录屏与辅助功能弹窗</span>
+                  <span data-lang="zh-Hant">電腦端零安裝、零背景常駐佔用、零錄影與輔助功能彈窗</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-lang="en">Switch between virtual display and physical monitors in one tap</span>
+                  <span data-lang="zh-Hans">一键在虚拟显示器与物理屏幕之间自由切换，支持同步立体声</span>
+                  <span data-lang="zh-Hant">一鍵在虛擬顯示器與實體螢幕之間自由切換，支援同步立體聲</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-lang="en">Connect straight to the login screen after a restart or sleep</span>
+                  <span data-lang="zh-Hans">电脑重启停在登录页或息屏锁屏状态，依然可以直接连入登录</span>
+                  <span data-lang="zh-Hant">電腦重啟停在登入頁或休眠鎖定狀態，依然可以直接連入登入</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="wb-copy-panel" id="panel-keyboard" role="tabpanel" aria-labelledby="tab-keyboard" data-panel="keyboard" hidden>
+              <h3>
+                <span data-lang="en">See your desktop right through the keys</span>
+                <span data-lang="zh-Hans">透过键盘看清桌面，全快捷键一步到位</span>
+                <span data-lang="zh-Hant">透過鍵盤看清桌面，全快速鍵一步到位</span>
+              </h3>
+              <p>
+                <span data-lang="en">Opaque mobile keyboards cover half your workspace. <span translate="no">Yesman</span> pairs a docked full desktop keyboard with adjustable glass transparency, sticky ⌘ ⌥ ⌃ ⇧ modifiers, Esc, arrows, and F-keys, plus a frosted shortcut bar above the system keyboard. Tap the keys on the left or drag the slider below.</span>
+                <span data-lang="zh-Hans">告别不透明键盘挡住半块桌面的局促感：常驻全键盘支持在设置中自由调节透明度，完整内置单次/双击锁定的 ⌘ ⌥ ⌃ ⇧、Esc、方向键与 F 键，系统键盘顶部同样配有半透明磨砂快捷条。可以直接点击左侧按键输入，或拖动下方滑块体验透明度变化。</span>
+                <span data-lang="zh-Hant">告別不透明鍵盤擋住半塊桌面的局促感：常駐全鍵盤支援在設定中自由調整透明度，完整內建單次/雙擊鎖定的 ⌘ ⌥ ⌃ ⇧、Esc、方向鍵與 F 鍵，系統鍵盤頂部同樣配有半透明磨砂快速列。可以直接點擊左側按鍵輸入，或拖動下方滑桿體驗透明度變化。</span>
+              </p>
+              <ul class="wb-facts">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-lang="en">Adjustable opacity from sheer glass to crisp solid contrast</span>
+                  <span data-lang="zh-Hans">设置 › 键盘内可精细调节透明度，兼顾通透视野与清晰键帽</span>
+                  <span data-lang="zh-Hant">設定 › 鍵盤內可精細調整透明度，兼顧通透視野與清晰鍵帽</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-lang="en">Remembers your preferred keyboard mode and passes hardware keyboards through</span>
+                  <span data-lang="zh-Hans">自动记住上次所选键盘形态，并完整直通蓝牙外接实体键盘</span>
+                  <span data-lang="zh-Hant">自動記住上次所選鍵盤形態，並完整直通藍牙外接實體鍵盤</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="wb-copy-panel" id="panel-fold" role="tabpanel" aria-labelledby="tab-fold" data-panel="fold" hidden>
+              <h3>
+                <span data-lang="en">Fold half open into a pocket laptop</span>
+                <span data-lang="zh-Hans">半开立起，秒变口袋里的迷你笔记本</span>
+                <span data-lang="zh-Hant">半開立起，秒變口袋裡的迷你筆電</span>
+              </h3>
+              <p>
+                <span data-lang="en">Laptop Mode aligns right along your foldable hinge: the crisp virtual desktop fills the upper screen while the lower half becomes a precision multi-touch trackpad with left/right buttons and inertial two-finger scrolling. Glide across the trackpad on the left to steer the live pointer.</span>
+                <span data-lang="zh-Hans">笔记本模式沿折叠屏铰链精准上下分屏：上半屏完整显示原生高清桌面，下半屏切换为带左右键的精准多点触控板，支持双指惯性滚动与捏合缩放。在左侧触控板区域滑动即可实时操控上方光标。</span>
+                <span data-lang="zh-Hant">筆電模式沿折疊螢幕鉸鏈精準上下分割：上半部完整顯示原生高解析桌面，下半部切換為附左右鍵的精準多點觸控板，支援雙指慣性捲動與捏合縮放。在左側觸控板區域滑動即可即時操控上方游標。</span>
+              </p>
+              <ul class="wb-facts">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-lang="en">Adapts automatically as you unfold or close without dropping the session</span>
+                  <span data-lang="zh-Hans">展开、合上、半开实时自适应画面比例，全程连接不断线</span>
+                  <span data-lang="zh-Hant">展開、闔上、半開即時自適應畫面比例，全程連線不斷線</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-lang="en">Dedicated bottom trackpad panel is also available on standard phones and tablets</span>
+                  <span data-lang="zh-Hans">普通手机与平板同样可在底部控制面板一键呼出独立触控板</span>
+                  <span data-lang="zh-Hant">一般手機與平板同樣可在底部控制面板一鍵呼出獨立觸控板</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="wb-copy-panel" id="panel-pip" role="tabpanel" aria-labelledby="tab-pip" data-panel="pip" hidden>
+              <h3>
+                <span data-lang="en">Monitor live tasks in PiP and speak to type</span>
+                <span data-lang="zh-Hans">切走自动画中画监听，按住说话松开即输入</span>
+                <span data-lang="zh-Hant">切走自動子母畫面監看，按住說話放開即輸入</span>
+              </h3>
+              <p>
+                <span data-lang="en">Switch to messages or documentation and your remote desktop automatically floats in a live Picture-in-Picture window with continuous audio. When you want to send a command quickly, hold the voice button and release to type straight into the active window.</span>
+                <span data-lang="zh-Hans">切去回复消息或查阅资料时，桌面画面自动化为悬浮画中画且同步声音不断，特别适合盯编译构建与 AI Agent 执行进度。需要发指令时，按住左下角语音键说完松手即上屏。</span>
+                <span data-lang="zh-Hant">切去回覆訊息或查閱資料時，桌面畫面自動化為懸浮子母畫面且同步聲音不斷，特別適合盯建置進度與 AI Agent 執行狀態。需要發指令時，按住左下角語音鍵說完放手即輸入。</span>
+              </p>
+              <ul class="wb-facts">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-lang="en">Collapses cleanly when you return and fits both portrait and landscape</span>
+                  <span data-lang="zh-Hans">切回 App 自动收起小窗，横竖屏切换画中画比例实时贴合</span>
+                  <span data-lang="zh-Hant">切回 App 自動收起小窗，橫直螢幕切換子母畫面比例即時貼合</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-lang="en">Hold-to-speak with swipe-up cancel alongside continuous dictation mode</span>
+                  <span data-lang="zh-Hans">支持按住说话与上滑取消，并保留连续听写模式</span>
+                  <span data-lang="zh-Hant">支援按住說話與上滑取消，並保留連續聽寫模式</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="wb-slider-box" id="wb-slider-box">
+              <div class="wb-slider-label">
+                <label for="wb-kb-slider">
+                  <span data-lang="en">Keyboard glass opacity</span>
+                  <span data-lang="zh-Hans">实时预览键盘背景透明度</span>
+                  <span data-lang="zh-Hant">即時預覽鍵盤背景透明度</span>
+                </label>
+                <span class="mono tabular" id="wb-kb-val">58%</span>
+              </div>
+              <input id="wb-kb-slider" type="range" min="25" max="95" value="58">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Architectural Capability Ledger (Zero Generic Bento Cards) -->
+    <section class="band-main" id="architecture" aria-labelledby="ledger-heading">
+      <div class="wrap ledger-grid">
+        <div class="ledger-intro">
+          <h2 id="ledger-heading">
+            <span data-lang="en">System speed paired with touch precision</span>
+            <span data-lang="zh-Hans">系统原生底座，配以顺手的移动细节</span>
+            <span data-lang="zh-Hant">系統原生底座，配以順手的行動細節</span>
+          </h2>
+          <p>
+            <span data-lang="en">Traditional remote desktop apps force you to install background agents, grant fragile OS permissions, and route traffic through cloud accounts. <span translate="no">Yesman</span> removes the companion layer completely.</span>
+            <span data-lang="zh-Hans">传统远程工具往往要求在电脑常驻后台、反复申请录屏与辅助权限，还依赖云端账号中转。<span translate="no">Yesman</span> 彻底砍掉电脑端中间层，直连系统自带原生服务。</span>
+            <span data-lang="zh-Hant">傳統遠端工具往往要求在電腦常駐背景、反覆申請錄影與輔助權限，還依賴雲端帳號中繼。<span translate="no">Yesman</span> 徹底砍掉電腦端中間層，直連系統內建原生服務。</span>
+          </p>
+
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>
+                  <span data-lang="en">Layer</span>
+                  <span data-lang="zh-Hans">对比项</span>
+                  <span data-lang="zh-Hant">對比項</span>
+                </th>
+                <th>
+                  <span data-lang="en">Companion apps</span>
+                  <span data-lang="zh-Hans">传统远控</span>
+                  <span data-lang="zh-Hant">傳統遠控</span>
+                </th>
+                <th translate="no">Yesman</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span data-lang="en">Computer install</span>
+                  <span data-lang="zh-Hans">电脑端安装</span>
+                  <span data-lang="zh-Hant">電腦端安裝</span>
+                </td>
+                <td class="col-old">
+                  <span data-lang="en">Required daemon</span>
+                  <span data-lang="zh-Hans">必装常驻程序</span>
+                  <span data-lang="zh-Hant">必裝常駐程式</span>
+                </td>
+                <td class="col-new">
+                  <span data-lang="en">None</span>
+                  <span data-lang="zh-Hans">零安装</span>
+                  <span data-lang="zh-Hant">零安裝</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="en">Host permissions</span>
+                  <span data-lang="zh-Hans">系统权限弹窗</span>
+                  <span data-lang="zh-Hant">系統權限彈窗</span>
+                </td>
+                <td class="col-old">
+                  <span data-lang="en">Recording + Accessibility</span>
+                  <span data-lang="zh-Hans">录屏与辅助功能</span>
+                  <span data-lang="zh-Hant">錄影與輔助功能</span>
+                </td>
+                <td class="col-new">
+                  <span data-lang="en">Built-in toggle</span>
+                  <span data-lang="zh-Hans">自带开关</span>
+                  <span data-lang="zh-Hant">內建開關</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="en">Login window</span>
+                  <span data-lang="zh-Hans">重启登录页</span>
+                  <span data-lang="zh-Hant">重啟登入頁</span>
+                </td>
+                <td class="col-old">
+                  <span data-lang="en">Often blocked</span>
+                  <span data-lang="zh-Hans">常断开连不上</span>
+                  <span data-lang="zh-Hant">常斷開連不上</span>
+                </td>
+                <td class="col-new">
+                  <span data-lang="en">Reachable</span>
+                  <span data-lang="zh-Hans">直接可连</span>
+                  <span data-lang="zh-Hant">直接可連</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="en">Cloud relay</span>
+                  <span data-lang="zh-Hans">云端中继</span>
+                  <span data-lang="zh-Hant">雲端中繼</span>
+                </td>
+                <td class="col-old">
+                  <span data-lang="en">Account required</span>
+                  <span data-lang="zh-Hans">需注册登录</span>
+                  <span data-lang="zh-Hant">需註冊登入</span>
+                </td>
+                <td class="col-new">
+                  <span data-lang="en">Zero servers</span>
+                  <span data-lang="zh-Hans">完全直连</span>
+                  <span data-lang="zh-Hant">完全直連</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ledger-rows">
+          <div class="ledger-row">
+            <h3 class="ledger-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <span data-lang="en">Mac &amp; Windows, Zero Install</span>
+              <span data-lang="zh-Hans">Mac 与 Windows 均免装直连</span>
+              <span data-lang="zh-Hant">Mac 與 Windows 皆免裝直連</span>
+            </h3>
+            <p class="ledger-desc">
+              <span data-lang="en">Hardware-accelerated high-framerate video, Retina virtual displays with four comfortable text sizes, and stereo audio on both built-in macOS Screen Sharing and Windows Remote Desktop—plus one-tap unlock when your Mac is locked.</span>
+              <span data-lang="zh-Hans">同时支持系统自带的 Mac 屏幕共享与 Windows 远程桌面，硬解高帧率画面、四档清晰字号、同步立体声，锁屏状态还能用已存密码一键解锁。</span>
+              <span data-lang="zh-Hant">同時支援系統內建的 Mac 螢幕共享與 Windows 遠端桌面，硬解高影格率畫面、四檔清晰字級、同步立體聲，鎖定狀態還能用已儲存密碼一鍵解鎖。</span>
+            </p>
+          </div>
+
+          <div class="ledger-row">
+            <h3 class="ledger-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+              <span data-lang="en">Translucent Keyboard &amp; Input</span>
+              <span data-lang="zh-Hans">半透明全键盘与顺手输入</span>
+              <span data-lang="zh-Hant">半透明全鍵盤與順手輸入</span>
+            </h3>
+            <p class="ledger-desc">
+              <span data-lang="en">Tune the docked desktop keyboard's glass opacity to see windows beneath your thumbs, use full ⌘⌥⌃⇧ / Win shortcuts, emoji, and hold-to-delete, or pair external Bluetooth keyboards, mice, and trackpads.</span>
+              <span data-lang="zh-Hans">常驻全键盘透明度可自由调节，完整支持 ⌘⌥⌃⇧ / Win 组合键、Emoji、长按连续删字与磨砂快捷条，也完整兼容外接鼠标、妙控板和实体键盘。</span>
+              <span data-lang="zh-Hant">常駐全鍵盤透明度可自由調整，完整支援 ⌘⌥⌃⇧ / Win 組合鍵、Emoji、長按連續刪字與磨砂快速列，也完整相容外接滑鼠、巧控板與實體鍵盤。</span>
+            </p>
+          </div>
+
+          <div class="ledger-row">
+            <h3 class="ledger-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              <span data-lang="en">Live Microphone Passthrough</span>
+              <span data-lang="zh-Hans">实时麦克风透传</span>
+              <span data-lang="zh-Hant">即時麥克風透傳</span>
+            </h3>
+            <p class="ledger-desc">
+              <span data-lang="en">Speak into calls and voice apps on your computer through your device's mic with built-in echo cancellation. Off by default with one-tap unmute—zero install on Windows, and a free notarized Mac virtual mic in <span translate="no">Yesman</span> for Mac 1.3.0.</span>
+              <span data-lang="zh-Hans">用手机或平板麦克风在电脑上开会、发语音，内置回声消除。默认静音关闭、一键开麦：Windows 免装即用，Mac 安装免费的 <span translate="no">Yesman</span> Mac 版 1.3.0 即可一键启用虚拟麦克风。</span>
+              <span data-lang="zh-Hant">用手機或平板麥克風在電腦上開會、傳語音，內建回音消除。預設靜音關閉、一鍵開麥：Windows 免裝即用，Mac 安裝免費的 <span translate="no">Yesman</span> Mac 版 1.3.0 即可一鍵啟用虛擬麥克風。</span>
+            </p>
+          </div>
+
+          <div class="ledger-row">
+            <h3 class="ledger-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="9" height="16" rx="2"/><rect x="13" y="4" width="9" height="16" rx="2"/></svg>
+              <span data-lang="en">Multi-Host &amp; iPad Side-by-Side</span>
+              <span data-lang="zh-Hans">多机同时连与 iPad 双屏</span>
+              <span data-lang="zh-Hant">多機同時連與 iPad 雙螢幕</span>
+            </h3>
+            <p class="ledger-desc">
+              <span data-lang="en">Keep up to four Macs and Windows PCs connected at once and switch in one tap. In landscape on iPad, view two computers side by side with adjustable split width—and sync your saved host list via iCloud.</span>
+              <span data-lang="zh-Hans">最多 4 台 Mac 与 Windows 同时保持连接、点一下秒切；iPad 横屏支持两台电脑左右并排同屏与自由调宽，主机列表通过 iCloud 在你的设备间同步。</span>
+              <span data-lang="zh-Hant">最多 4 台 Mac 與 Windows 同時保持連線、點一下秒切；iPad 橫放支援兩台電腦左右並排同螢幕與自由調寬，主機清單透過 iCloud 在你的裝置間同步。</span>
+            </p>
+          </div>
+
+          <div class="ledger-row">
+            <h3 class="ledger-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span data-lang="en">Two-Way Files, Clipboard &amp; Displays</span>
+              <span data-lang="zh-Hans">双向传文件、剪贴板与隐私帘</span>
+              <span data-lang="zh-Hant">雙向傳檔案、剪貼簿與隱私簾</span>
+            </h3>
+            <p class="ledger-desc">
+              <span data-lang="en">Send photos and documents both ways, copy text and images cleanly between phone and computer without fighting clipboards, switch between displays, add a second virtual screen, or turn on the privacy curtain.</span>
+              <span data-lang="zh-Hans">照片与文件双向互传，文字和图片在手机电脑间不打架同步；支持多显示器切换、双虚拟屏与防偷窥隐私帘，离开 App 自动把屏幕还给电脑。</span>
+              <span data-lang="zh-Hant">相片與檔案雙向互傳，文字和圖片在手機電腦間不打架同步；支援多顯示器切換、雙虛擬螢幕與防偷窺隱私簾，離開 App 自動把螢幕還給電腦。</span>
+            </p>
+          </div>
+
+          <div class="ledger-row">
+            <h3 class="ledger-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span data-lang="en">Direct Encrypted Transport</span>
+              <span data-lang="zh-Hans">端到端加密与本地钥匙串</span>
+              <span data-lang="zh-Hant">端對端加密與本機鑰匙圈</span>
+            </h3>
+            <p class="ledger-desc">
+              <span data-lang="en">Every video frame, audio sample, and keystroke travels encrypted strictly between your own devices over local Wi-Fi or your private network. Credentials stay inside your device's encrypted system Keychain.</span>
+              <span data-lang="zh-Hans">画面、声音、麦克风与文件均只在你自己的设备之间经局域网或私有网络加密直传；登录凭据与证书指纹仅加密保存在设备系统钥匙串中，绝不上传。</span>
+              <span data-lang="zh-Hant">畫面、聲音、麥克風與檔案均只在你自己的裝置之間經區域網路或私有網路加密直傳；登入憑證與憑證指紋僅加密儲存在裝置系統鑰匙圈中，絕不上傳。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 30-Second Setup Sequence (Subtle Alt Band, Hairline Columns) -->
+    <section class="band-alt" id="setup" aria-labelledby="setup-heading">
+      <div class="wrap">
+        <div class="setup-head">
+          <h2 id="setup-heading">
+            <span data-lang="en">Connect in 30 seconds with nothing installed on your computer</span>
+            <span data-lang="zh-Hans">30 秒开启直连，电脑端零安装</span>
+            <span data-lang="zh-Hant">30 秒開啟直連，電腦端零安裝</span>
+          </h2>
+          <div class="path-chip">
+            <span data-lang="en">System Settings › General › Sharing › Screen Sharing</span>
+            <span data-lang="zh-Hans">系统设置 › 通用 › 共享 › 屏幕共享</span>
+            <span data-lang="zh-Hant">系統設定 › 一般 › 共享 › 螢幕共享</span>
+          </div>
+        </div>
+
+        <div class="setup-steps">
+          <div class="setup-step">
+            <span class="setup-step-idx tabular">Step 01</span>
+            <h3>
+              <span data-lang="en">Switch on built-in sharing</span>
+              <span data-lang="zh-Hans">打开系统自带远程开关</span>
+              <span data-lang="zh-Hant">開啟系統內建遠端開關</span>
+            </h3>
+            <p>
+              <span data-lang="en">On Mac, enable <em>Screen Sharing</em> in System Settings › General › Sharing (turn off Remote Management if active). On Windows Pro/Enterprise, turn on <em>Settings › System › Remote Desktop</em>.</span>
+              <span data-lang="zh-Hans">Mac 打开「系统设置 › 通用 › 共享 › 屏幕共享」（若开了「远程管理」先关闭）；Windows 专业版或企业版打开「设置 › 系统 › 远程桌面」。</span>
+              <span data-lang="zh-Hant">Mac 開啟「系統設定 › 一般 › 共享 › 螢幕共享」（若開了「遠端管理」先關閉）；Windows 專業版或企業版開啟「設定 › 系統 › 遠端桌面」。</span>
+            </p>
+          </div>
+
+          <div class="setup-step">
+            <span class="setup-step-idx tabular">Step 02</span>
+            <h3>
+              <span data-lang="en">Select your discovered host</span>
+              <span data-lang="zh-Hans">点一下自动发现的电脑</span>
+              <span data-lang="zh-Hant">點一下自動探索到的電腦</span>
+            </h3>
+            <p>
+              <span data-lang="en">Open <span translate="no">Yesman</span> on your phone or tablet. Computers on local Wi-Fi show up automatically, or enter your private network address when away from home.</span>
+              <span data-lang="zh-Hans">打开手机或平板上的 <span translate="no">Yesman</span>，同一局域网内的电脑自动列出；外出时填写你私有网络中的主机地址同样可加密直连。</span>
+              <span data-lang="zh-Hant">開啟手機或平板上的 <span translate="no">Yesman</span>，同一區域網路內的電腦自動列出；外出時填寫你私有網路中的主機位址同樣可加密直連。</span>
+            </p>
+          </div>
+
+          <div class="setup-step">
+            <span class="setup-step-idx tabular">Step 03</span>
+            <h3>
+              <span data-lang="en">Sign in once, saved in Keychain</span>
+              <span data-lang="zh-Hans">登录一次，钥匙串加密记住</span>
+              <span data-lang="zh-Hant">登入一次，鑰匙圈加密記住</span>
+            </h3>
+            <p>
+              <span data-lang="en">Enter your computer username and password once. Credentials remain strictly inside your device's encrypted Keychain for instant one-tap reconnection.</span>
+              <span data-lang="zh-Hans">首次连接输入电脑系统用户名与密码，凭据仅加密存于手机系统钥匙串中，之后每次点按卡片即可直接进入高性能桌面。</span>
+              <span data-lang="zh-Hant">首次連線輸入電腦系統使用者名稱與密碼，憑證僅加密存於手機系統鑰匙圈中，之後每次點按卡片即可直接進入高效能桌面。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="setup-foot">
+          <span>
+            <span data-lang="en">Want live microphone passthrough on a Mac? Install the free, Apple-notarized <strong><span translate="no">Yesman</span> for Mac 1.3.0</strong> (no Screen Recording permission needed).</span>
+            <span data-lang="zh-Hans">想在 Mac 上用手机麦克风说话？免费下载 Apple 公证版 <strong><span translate="no">Yesman</span> Mac 版 1.3.0</strong>，菜单栏一键装虚拟麦克风（无需录屏权限）。</span>
+            <span data-lang="zh-Hant">想在 Mac 上用手機麥克風說話？免費下載 Apple 公證版 <strong><span translate="no">Yesman</span> Mac 版 1.3.0</strong>，選單列一鍵裝虛擬麥克風（無需錄影權限）。</span>
+          </span>
+          <a class="text-link" href="support.html#downloads">
+            <span data-lang="en">Download for Mac &amp; Setup Guide</span>
+            <span data-lang="zh-Hans">下载 Mac 版与完整指南</span>
+            <span data-lang="zh-Hant">下載 Mac 版與完整指南</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Privacy Commitment & Closing Action -->
+    <section class="close-band" aria-labelledby="close-heading">
+      <div class="wrap">
+        <div class="close-grid">
+          <div>
+            <h2 id="close-heading">
+              <span data-lang="en">Your desktop stays strictly between your own devices</span>
+              <span data-lang="zh-Hans">你的桌面，只属于你自己</span>
+              <span data-lang="zh-Hant">你的桌面，只屬於你自己</span>
+            </h2>
+            <p>
+              <span data-lang="en"><span translate="no">Yesman</span> collects zero personal information, has no accounts or ads, never tracks you, and never relays your screen through servers operated by us.</span>
+              <span data-lang="zh-Hans"><span translate="no">Yesman</span> 不收集任何个人隐私信息，无账号系统、无广告、零跨应用追踪，所有画面、声音与密码均仅在你的设备间加密传输。</span>
+              <span data-lang="zh-Hant"><span translate="no">Yesman</span> 不收集任何個人隱私資訊，無帳號系統、無廣告、零跨 App 追蹤，所有畫面、聲音與密碼均僅在你的裝置間加密傳輸。</span>
+            </p>
+          </div>
+          <div class="close-actions">
+            <a class="btn btn-primary" href="https://apps.apple.com/app/id6836645485" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.68-.82 1.14-1.97 1.01-3.11-.98.04-2.16.65-2.86 1.47-.62.72-1.17 1.89-1.02 3.01 1.09.08 2.2-.55 2.87-1.37z"/></svg>
+              <span data-lang="en">Download Free on App Store</span>
+              <span data-lang="zh-Hans">前往 App Store 免费下载</span>
+              <span data-lang="zh-Hant">前往 App Store 免費下載</span>
+            </a>
+            <a class="btn btn-secondary" href="privacy.html">
+              <span data-lang="en">Privacy Policy</span>
+              <span data-lang="zh-Hans">阅读隐私政策</span>
+              <span data-lang="zh-Hant">閱讀隱私政策</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="close-metrics">
+          <div class="close-metric">
+            <strong>
+              <span data-lang="en">No personal data or tracking</span>
+              <span data-lang="zh-Hans">零个人隐私收集</span>
+              <span data-lang="zh-Hant">零個人隱私收集</span>
+            </strong>
+            <span>
+              <span data-lang="en">No accounts, ads, or tracking. Optional anonymous stability diagnostics can be switched off anytime in Settings.</span>
+              <span data-lang="zh-Hans">无账号系统、无广告、零追踪；可随时在设置中关闭匿名崩溃与性能诊断。</span>
+              <span data-lang="zh-Hant">無帳號系統、無廣告、零追蹤；可隨時於設定中關閉匿名當機與效能診斷。</span>
+            </span>
+          </div>
+          <div class="close-metric">
+            <strong>
+              <span data-lang="en">No cloud relay</span>
+              <span data-lang="zh-Hans">零云端中继</span>
+              <span data-lang="zh-Hant">零雲端中繼</span>
+            </strong>
+            <span>
+              <span data-lang="en">Video, audio, and input travel encrypted directly over local Wi-Fi or your private network.</span>
+              <span data-lang="zh-Hans">画面、音频与操作仅在你的局域网或私有网络内端到端加密直传。</span>
+              <span data-lang="zh-Hant">畫面、音訊與操作僅在你的區域網路或私有網路內端對端加密直傳。</span>
+            </span>
+          </div>
+          <div class="close-metric">
+            <strong>
+              <span data-lang="en">Local Keychain only</span>
+              <span data-lang="zh-Hans">本机钥匙串隔离</span>
+              <span data-lang="zh-Hant">本機鑰匙圈隔離</span>
+            </strong>
+            <span>
+              <span data-lang="en">Saved login credentials stay encrypted on your device and disappear if you remove the app.</span>
+              <span data-lang="zh-Hans">登录凭据与密钥仅保存于系统加密钥匙串，卸载即完整清除。</span>
+              <span data-lang="zh-Hant">登入憑證與金鑰僅儲存於系統加密鑰匙圈，移除即完整清除。</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div class="footer-brand">
+        <span translate="no">Yesman</span>
+        <span>© 2026</span>
+      </div>
+      <div class="footer-links">
+        <a href="support.html">
+          <span data-lang="en">Support &amp; Setup</span>
+          <span data-lang="zh-Hans">技术支持与开启指南</span>
+          <span data-lang="zh-Hant">技術支援與開啟指南</span>
+        </a>
+        <a href="privacy.html">
+          <span data-lang="en">Privacy Policy</span>
+          <span data-lang="zh-Hans">隐私政策</span>
+          <span data-lang="zh-Hant">隱私政策</span>
+        </a>
+        <a href="https://github.com/hulu4596tech/yesman-site/issues" target="_blank" rel="noopener">GitHub Issues</a>
+        <a href="https://apps.apple.com/app/id6836645485" target="_blank" rel="noopener">App Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
